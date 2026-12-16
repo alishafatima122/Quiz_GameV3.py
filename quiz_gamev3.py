@@ -116,6 +116,21 @@ def view_scores():
 # strip use for make a new line like \n remove
         # empty lines are skipped
         scores = [score.strip() for score in scores if score.strip()]
+
+        # keep only lines that end with a score like 3/5
+        # a broken line (for example typed into the file by hand) is skipped instead of crashing
+        valid_scores = []
+        for score in scores:
+            try:
+                int(score.split("|")[-1].split("/")[0])
+                valid_scores.append(score)
+            except ValueError:
+                pass
+        scores = valid_scores
+
+        if not scores:
+            print("No scores available.")
+            return
 # lambda function is used to sort the scores based on the score value in descending order and an anonymous function..
 # split is use to splite like here it will spilt | and \ from the scores ..
         scores.sort(
@@ -161,7 +176,11 @@ def start_quiz(questions, level):
     print(f"\nFinal Score: {score}/{len(questions)}")
 
 
-    name = input("Enter your name to save score: ")
+    # keep asking until a name is typed, so no score is saved without a name
+    name = input("Enter your name to save score: ").strip()
+    while name == "":
+        print("Name cannot be empty.")
+        name = input("Enter your name to save score: ").strip()
     save_score(name, level, score, len(questions))
     print("Score saved!")
 
