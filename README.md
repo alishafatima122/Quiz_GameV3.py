@@ -9,10 +9,18 @@ Quiz Game V3 is an improved Python-based quiz application designed to provide a 
 - Organized question handling
 - Cleaner and more structured code
 
+## How to Run
+
+1. Install Python on your computer.
+2. Download or clone this repository.
+3. Run the file:
+
+python quiz_gamev3.py
+
 ## Concepts Practiced
 - Functions
 - Lists and dictionaries
 - Loops
 - Conditional statements
-- File handling (if included)
+- File handling (scores are saved in `high_scores.txt`)
 - Error handling

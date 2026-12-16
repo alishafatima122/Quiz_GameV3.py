@@ -3,6 +3,7 @@
 # language: Python
 #==============================================
 import random
+import sys
 
 # ================= EASY LEVEL =================
 
@@ -147,6 +148,15 @@ def view_scores():
     except FileNotFoundError:
         print("No scores available.")
 
+# Ctrl-D (end of input) makes input() raise EOFError,
+# so we catch it and close the program nicely instead of crashing
+def get_input(prompt):
+    try:
+        return input(prompt)
+    except EOFError:
+        print("\nThank you for playing!")
+        sys.exit()
+
 # ================= QUIZ FUNCTION =================
 
 def start_quiz(questions, level):
@@ -160,7 +170,7 @@ def start_quiz(questions, level):
             print(f"{i}. {option}")
 
         try:
-            answer = int(input("Enter answer number: "))
+            answer = int(get_input("Enter answer number: "))
             # only numbers from 1 to the number of options are allowed
             if answer < 1 or answer > len(q["options"]):
                 print("Invalid input!")
@@ -177,10 +187,10 @@ def start_quiz(questions, level):
 
 
     # keep asking until a name is typed, so no score is saved without a name
-    name = input("Enter your name to save score: ").strip()
+    name = get_input("Enter your name to save score: ").strip()
     while name == "":
         print("Name cannot be empty.")
-        name = input("Enter your name to save score: ").strip()
+        name = get_input("Enter your name to save score: ").strip()
     save_score(name, level, score, len(questions))
     print("Score saved!")
 
@@ -191,7 +201,7 @@ while True:
     print("2. View High Scores")
     print("3. Exit")
 
-    choice = input("Enter choice: ")
+    choice = get_input("Enter choice: ")
 
     if choice == "1":
         print("\nSelect Difficulty")
@@ -199,7 +209,7 @@ while True:
         print("2. Medium")
         print("3. Hard")
 
-        level_choice = input("Enter level: ")
+        level_choice = get_input("Enter level: ")
 
         if level_choice == "1":
             start_quiz(easy_questions, "Easy")
