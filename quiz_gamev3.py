@@ -114,11 +114,13 @@ def view_scores():
             print("No scores available.")
             return
 # strip use for make a new line like \n remove
-        scores = [score.strip() for score in scores]
+        # empty lines are skipped
+        scores = [score.strip() for score in scores if score.strip()]
 # lambda function is used to sort the scores based on the score value in descending order and an anonymous function..
 # split is use to splite like here it will spilt | and \ from the scores ..
         scores.sort(
-            key=lambda x: int(x.split("|")[2].split("/")[0]),
+            # [-1] takes the last part (the score), so a "|" in a name can't break it
+            key=lambda x: int(x.split("|")[-1].split("/")[0]),
             reverse=True
         )
 
@@ -144,13 +146,16 @@ def start_quiz(questions, level):
 
         try:
             answer = int(input("Enter answer number: "))
-            if q["options"][answer - 1] == q["answer"]:
+            # only numbers from 1 to the number of options are allowed
+            if answer < 1 or answer > len(q["options"]):
+                print("Invalid input!")
+            elif q["options"][answer - 1] == q["answer"]:
                 print("Correct!")
                 score += 1
             else:
                 print(f"Wrong! Correct answer: {q['answer']}")
 
-        except (ValueError, IndexError):
+        except ValueError:
             print("Invalid input!")
 
     print(f"\nFinal Score: {score}/{len(questions)}")
